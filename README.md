@@ -1,5 +1,9 @@
 # Cristiano Ronaldo #7 · 3D Hall of Honors × Dual Collector Posters Showroom
 
+**在线访问 / Live Demo: https://fu2swat.github.io/cr7-hall-of-honors/**
+
+仓库 / Repository: https://github.com/Fu2swat/cr7-hall-of-honors
+
 Ultra-lightweight interactive 360° WebGL showroom built with pure Three.js (zero external CDN dependencies, zero heavy 3D character GLBs — loads instantaneously!):
 
 - **Centerpiece Museum Crystal-Glass & 18K Brushed-Gold Poster Monument**:
