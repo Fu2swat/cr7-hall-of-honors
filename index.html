@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CRISTIANO RONALDO #7 · 荣誉殿堂双海报展厅</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body data-preset="hall">
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-label="Cristiano Ronaldo #7 3D 荣誉殿堂水晶金框双海报展厅"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-badge">#7</div>
+      <div class="loading-title">正在步入 CR7 荣誉殿堂…</div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="loading-status" class="loading-status">载入收藏级双海报与荣誉殿堂</div>
+    </div>
+  </div>
+
+  <!-- Top Branding Header -->
+  <header class="hud-header glass-panel">
+    <div class="brand-row">
+      <span class="jersey-pill">7</span>
+      <div>
+        <h1>CRISTIANO RONALDO #7</h1>
+        <p class="subtitle">葡萄牙 2018 · 3D 荣誉殿堂 × 水晶金框双海报</p>
+      </div>
+    </div>
+    <div id="mode-badge" class="header-badge">HALL OF HONORS · 360°</div>
+  </header>
+
+  <!-- Top-Center 3-Mode Display Switcher -->
+  <nav class="pose-switcher glass-panel" aria-label="海报陈列模式切换">
+    <button class="pose-btn active" data-mode="siuuu" type="button">
+      <span class="pose-key">1</span>
+      <span>SIUUU! 绝杀海报</span>
+    </button>
+    <button class="pose-btn" data-mode="freekick" type="button">
+      <span class="pose-key">2</span>
+      <span>88' 任意球海报</span>
+    </button>
+    <button class="pose-btn" data-mode="dual" type="button">
+      <span class="pose-key">3</span>
+      <span>双幅并列鉴赏</span>
+    </button>
+  </nav>
+
+  <!-- Left Exhibit Info Card -->
+  <aside class="stats-panel glass-panel" aria-label="展品规格">
+    <div class="section-label">展品规格</div>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <span class="stat-k">画幅分辨率</span>
+        <span id="stat-res" class="stat-v">1440×1920</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-k">画幅比例</span>
+        <span class="stat-v">3:4 收藏级</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-k">展框工艺</span>
+        <span class="stat-v">18K金·超白水晶</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-k">当前陈列</span>
+        <span id="stat-mode" class="stat-v">SIUUU! 绝杀</span>
+      </div>
+    </div>
+    <div class="side-actions">
+      <button id="btn-lightbox" class="primary-btn" type="button">全屏高清精赏 / 下载海报</button>
+      <button id="btn-honors" class="honors-btn" type="button">查看 C罗 生涯荣誉档案</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Controls Toggle Button (hidden on desktop) -->
+  <button
+    id="mobile-controls-toggle"
+    class="mobile-controls-toggle glass-panel"
+    type="button"
+    aria-expanded="false"
+    aria-controls="controls-panel"
+  >
+    <span class="toggle-dot" aria-hidden="true"></span>
+    控制面板
+  </button>
+
+  <!-- Right Control Drawer -->
+  <aside id="controls-panel" class="controls-panel glass-panel" aria-label="展厅控制面板">
+    <div class="mobile-drawer-header">
+      <span class="section-label no-margin">展厅控制</span>
+      <button id="mobile-controls-close" class="mobile-controls-close" type="button" aria-label="收起控制面板">✕</button>
+    </div>
+
+    <div class="control-group mobile-only-pose">
+      <div class="section-label">海报陈列切换</div>
+      <div class="cam-grid">
+        <button class="pose-btn active" data-mode="siuuu" type="button">SIUUU!</button>
+        <button class="pose-btn" data-mode="freekick" type="button">88' 任意球</button>
+        <button class="pose-btn" data-mode="dual" type="button">双幅并列</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="section-label">灯光预设</div>
+      <div class="preset-grid">
+        <button class="chip-btn active" data-light="hall" type="button">荣誉殿堂 · 金辉</button>
+        <button class="chip-btn" data-light="fisht" type="button">菲什特夜赛 · 聚光</button>
+        <button class="chip-btn" data-light="studio" type="button">收藏棚 · 纯净检视</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="section-label">镜头快捷视角</div>
+      <div class="cam-grid">
+        <button class="cam-btn active" data-cam="front" type="button">正面</button>
+        <button class="cam-btn" data-cam="back" type="button">背面铭牌</button>
+        <button class="cam-btn" data-cam="left" type="button">左侧</button>
+        <button class="cam-btn" data-cam="right" type="button">右侧</button>
+        <button class="cam-btn" data-cam="top" type="button">俯视</button>
+        <button class="cam-btn" data-cam="closeup" type="button">海报特写</button>
+      </div>
+      <button class="cam-btn reset-wide" data-cam="reset" type="button">复位至经典 3/4 视角 (R)</button>
+    </div>
+
+    <div class="control-group">
+      <div class="control-row">
+        <span class="section-label no-margin">荣誉殿堂背景</span>
+        <label class="switch">
+          <input id="toggle-hall" type="checkbox" checked />
+          <span class="slider-pill"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-row">
+        <span class="section-label no-margin">自动缓旋</span>
+        <label class="switch">
+          <input id="toggle-rotate" type="checkbox" />
+          <span class="slider-pill"></span>
+        </label>
+      </div>
+      <div class="speed-row">
+        <span>速度</span>
+        <input id="rotate-speed" type="range" min="0.2" max="2.5" step="0.1" value="0.4" />
+        <span id="speed-value">0.4x</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-row">
+        <span class="section-label no-margin">线框模式</span>
+        <label class="switch">
+          <input id="toggle-wireframe" type="checkbox" />
+          <span class="slider-pill"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="section-label">展厅截图 (PNG)</div>
+      <div class="shot-bg-toggle" role="group" aria-label="截图背景模式">
+        <button class="seg-btn active" data-shot-bg="current" type="button">当前背景</button>
+        <button class="seg-btn" data-shot-bg="transparent" type="button">透明背景</button>
+      </div>
+      <button id="btn-screenshot" class="primary-btn" type="button">保存展厅高清 PNG 截图</button>
+    </div>
+  </aside>
+
+  <!-- Fullscreen HD Poster Lightbox Modal -->
+  <div id="poster-lightbox" class="honors-modal" aria-hidden="true">
+    <div class="lightbox-card glass-panel">
+      <button id="lightbox-close" class="mobile-controls-close lightbox-close-btn" type="button" aria-label="关闭全屏精赏">✕</button>
+      <div class="lightbox-stage">
+        <div id="tilt-frame" class="tilt-frame">
+          <img id="lightbox-img" src="./posters/poster_siuuu.png" alt="CR7 收藏级海报" />
+          <div id="tilt-sheen" class="tilt-sheen"></div>
+        </div>
+      </div>
+      <div class="lightbox-info">
+        <div class="section-label no-margin">RUSSIA 2018 · COLLECTOR EDITION</div>
+        <h2 id="lightbox-title">SIUUU! · 绝杀庆祝</h2>
+        <p id="lightbox-story" class="lightbox-story">
+          2018 年 6 月 15 日，俄罗斯索契菲什特体育场，葡萄牙 3–3 西班牙。C罗上演世界杯历史级帽子戏法，招牌 187 cm 宽距落地、双臂甩展怒吼 SIUUU! 成为足球史上最具张力的定格画面。
+        </p>
+        <div class="shot-bg-toggle lightbox-tabs">
+          <button class="seg-btn active" data-lb-poster="siuuu" type="button">SIUUU! 海报</button>
+          <button class="seg-btn" data-lb-poster="freekick" type="button">88' 任意球海报</button>
+        </div>
+        <a id="lightbox-download" class="primary-btn download-link" href="./posters/poster_siuuu.png" download="CR7_2018_SIUUU_1440x1920.png">
+          下载原尺寸高清海报 (1440×1920 PNG)
+        </a>
+        <p class="lightbox-hint">提示：鼠标悬停海报可体验 3D 倾角流光折射 · 点击展厅内水晶画框亦可随时打开</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible CR7 Career Honors Archive Modal -->
+  <div id="honors-modal" class="honors-modal" aria-hidden="true">
+    <div class="honors-card glass-panel">
+      <div class="honors-header">
+        <div>
+          <div class="section-label no-margin">HALL OF HONORS · 2002–2026</div>
+          <h2>克里斯蒂亚诺·罗纳尔多 · 荣誉档案</h2>
+          <p class="honors-meta">数据核验基准：2026 年 12 月 · 严格出场口径 36 座重大冠军 · 生涯官方 992 球</p>
+        </div>
+        <button id="honors-close" class="mobile-controls-close" type="button" aria-label="关闭荣誉档案">✕</button>
+      </div>
+      <div class="honors-grid">
+        <div class="honor-box emerald">
+          <h3>葡萄牙国家队（3 冠 · 历史双料第一）</h3>
+          <ul>
+            <li><strong>2016 欧洲杯冠军</strong>（德劳内杯）</li>
+            <li><strong>2018–19、2024–25 欧国联冠军</strong>（×2）</li>
+            <li><strong>234 场 / 146 球</strong>（男足国家队历史第 1）</li>
+            <li>连续 <strong>6 届世界杯破门</strong>（2006–2026，历史唯一）</li>
+            <li>6 届欧洲杯 · 30 场 14 球（历史第 1）</li>
+          </ul>
+        </div>
+        <div class="honor-box gold">
+          <h3>最高个人荣誉</h3>
+          <ul>
+            <li><strong>5× 金球奖</strong>：2008 · 2013 · 2014 · 2016 · 2017</li>
+            <li><strong>4× 欧洲金靴</strong>：2008 · 2011 · 2014 · 2015</li>
+            <li><strong>3× 世界足球先生 / The Best</strong>：2008 · 2016 · 2017</li>
+            <li><strong>欧冠历史之王</strong>：140 球 · 183 场 · 7 次金靴</li>
+            <li>2009 普斯卡什奖 · 2021 FIFA 特别成就奖</li>
+          </ul>
+        </div>
+        <div class="honor-box">
+          <h3>俱乐部重大荣誉（33 座*）</h3>
+          <ul>
+            <li><strong>皇马（15 座 · 450 球）</strong>：4× 欧冠、3× 世俱杯、2× 西甲、2× 国王杯、2× 欧超杯、2× 西超杯</li>
+            <li><strong>曼联（9 座 · 145 球）</strong>：1× 欧冠、1× 世俱杯、3× 英超、1× 足总杯、2× 联赛杯、1× 社区盾</li>
+            <li><strong>尤文（5 座 · 101 球）</strong>：2× 意甲、1× 意大利杯、2× 意超杯</li>
+            <li><strong>利雅得胜利（3 座 · 145 球）</strong>：2023 阿拉冠、2025–26 沙特联、2026 沙特超</li>
+            <li><strong>葡萄牙体育（1 座 · 5 球）</strong>：2002 葡超杯</li>
+          </ul>
+        </div>
+      </div>
+      <div class="honors-quote">"TALENT WITHOUT WORKING HARD IS NOTHING."</div>
+    </div>
+  </div>
+
+  <!-- Bottom Interaction Hint -->
+  <footer class="hud-hint glass-panel">
+    点击画框全屏精赏 · 拖拽 360° 环游殿堂 · 1/2/3 切换单双海报 · R 复位
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
